@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aashish Editor 99 – Video, Photo &amp; Ad Editing</title>
+<meta name="description" content="Video editing, photo editing and ad making. DM me on Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e10b1f;--hot:#ff3b4e;--ink:#0a0a0a;--bone:#f2ede4;--gap:clamp(20px,5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:'Hind',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.btn{font-family:'Anton','Impact','Arial Narrow',sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+.splash{position:fixed;inset:0;background:var(--ink);display:grid;place-items:center;z-index:99;animation:out .6s ease 2s forwards}
+.splash .logo{width:min(60vw,260px);animation:pop .9s ease both}
+@keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px var(--gap);background:rgba(10,10,10,.88);backdrop-filter:blur(8px);border-bottom:1px solid #2a2a2a}
+nav .logo{width:48px;height:48px}
+.btn{display:inline-block;background:var(--red);color:var(--bone);padding:14px 28px;text-decoration:none;font-size:20px;border-radius:999px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-3px) scale(1.04);background:var(--hot)}
+.btn.big{font-size:26px;padding:18px 40px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(225,11,31,.7)}70%,100%{box-shadow:0 0 0 22px rgba(225,11,31,0)}}
+
+/* HERO: glow + perspective grid */
+.hero{position:relative;min-height:calc(100svh - 68px);padding:var(--gap);display:grid;gap:36px;align-items:center;overflow:hidden;background:radial-gradient(circle at 75% 35%,rgba(225,11,31,.5),transparent 55%),var(--ink)}
+.hero::after{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:45%;background:linear-gradient(rgba(255,59,78,.35) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,rgba(255,59,78,.35) 1px,transparent 1px) 0 0/60px 100%;transform:perspective(300px) rotateX(60deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1.15fr}}
+.rec{display:inline-flex;gap:10px;align-items:center;font-weight:600;border:2px solid var(--red);padding:4px 16px;border-radius:999px;margin-bottom:18px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--hot);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.1}}
+.hero h1{font-size:clamp(60px,12vw,150px);line-height:.9}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:3px var(--hot)}
+.hero p{max-width:36ch;font-size:clamp(18px,2.2vw,24px);margin:18px 0 26px}
+
+/* COMPUTER */
+.pc{width:100%;max-width:640px;justify-self:center;filter:drop-shadow(0 20px 50px rgba(225,11,31,.45))}
+.mon{background:#1b1b1d;border:3px solid #3a3a3e;border-radius:14px 14px 6px 6px;padding:10px 10px 14px}
+.scr{background:#101014;border-radius:6px;overflow:hidden;aspect-ratio:16/10;display:flex;flex-direction:column;font-size:11px}
+.bar{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#1c1c22;color:#9a9aa5}
+.bar b{width:9px;height:9px;border-radius:50%;background:#ff5f57}.bar b+b{background:#febc2e}.bar b+b+b{background:#28c840}
+.bar em{margin-left:8px;font-style:normal}
+.prev{flex:1;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#5a0a14,#14070a 70%)}
+.prev .play{width:0;height:0;border-left:34px solid rgba(242,237,228,.9);border-top:21px solid transparent;border-bottom:21px solid transparent;filter:drop-shadow(0 0 14px #e10b1f)}
+.cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;font-weight:600;font-size:clamp(10px,1.8vw,14px)}
+.cap span{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;border-right:2px solid var(--hot);width:0;animation:type 5s steps(32) infinite}
+@keyframes type{0%{width:0}60%,90%{width:32ch}100%{width:0}}
+.tl{height:34%;background:#16161b;position:relative;padding:6px 8px;display:grid;gap:4px;align-content:center}
+.tr{position:relative;height:14%;min-height:9px;background:#1f1f27;border-radius:3px}
+.tr i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--red)}
+.tr:nth-child(2) i{background:#f2ede4}.tr:nth-child(3) i{background:#ff8a3d}.tr:nth-child(4) i{background:#6c6cff}
+.head{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:8px;box-shadow:0 0 8px #fff;animation:scrub 6s linear infinite}
+@keyframes scrub{to{left:calc(100% - 10px)}}
+.neck{width:18%;height:22px;margin:0 auto;background:linear-gradient(#2c2c30,#18181a)}
+.foot{width:38%;height:8px;margin:0 auto;background:#2c2c30;border-radius:6px 6px 0 0}
+.kb{margin:10px auto 0;width:92%;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:8px;background:#18181b;border-radius:8px;transform:perspective(500px) rotateX(24deg)}
+.kb i{height:12px;border-radius:3px;background:#34343a;animation:tap 1.4s infinite;animation-delay:var(--d)}
+@keyframes tap{0%,12%,100%{background:#34343a;transform:none}6%{background:var(--hot);transform:translateY(2px);box-shadow:0 0 8px var(--hot)}}
+
+.ticker{background:var(--red);overflow:hidden;white-space:nowrap;padding:12px 0;transform:rotate(-1.5deg);margin:14px -10px;position:relative;z-index:2}
+.ticker div{display:inline-block;font-family:'Anton',Impact,sans-serif;font-size:28px;text-transform:uppercase;animation:run 18s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+section{padding:calc(var(--gap)*1.3) var(--gap)}
+h2{font-size:clamp(40px,8vw,90px);line-height:.95;margin-bottom:34px}
+h2 i{font-style:normal;color:var(--hot)}
+
+/* SERVICES: film-strip background */
+.services{background:repeating-linear-gradient(115deg,#0a0a0a 0 28px,#111 28px 56px),var(--ink)}
+.cards{display:grid;gap:20px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1050px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:linear-gradient(160deg,#1e1e1e,#111);border:2px solid #2b2b2b;border-radius:22px;padding:28px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-8px);border-color:var(--red);box-shadow:0 14px 40px rgba(225,11,31,.3)}
+.card .ic{font-size:44px;display:block;margin-bottom:6px}
+.card h3{font-size:32px;line-height:1.05;margin-bottom:8px}
+.card p{opacity:.88;margin-bottom:12px}
+.card ul{list-style:none;border-top:1px solid #333;padding-top:12px}
+.card li{padding-left:22px;position:relative;font-size:16px;opacity:.85}
+.card li::before{content:"▶";position:absolute;left:0;color:var(--hot);font-size:11px;top:5px}
+
+/* HOW: halftone dots */
+.how{background:radial-gradient(circle,rgba(225,11,31,.22) 2px,transparent 2.5px) 0 0/22px 22px,var(--bone);color:var(--ink)}
+.steps{display:grid;gap:28px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{border-left:6px solid var(--red);padding-left:18px;background:rgba(242,237,228,.85)}
+.step h3{font-size:32px;margin-bottom:6px}
+
+/* ABOUT: spotlight blobs */
+.about{background:radial-gradient(ellipse at 15% 20%,rgba(225,11,31,.55),transparent 45%),radial-gradient(ellipse at 90% 90%,rgba(255,138,61,.3),transparent 45%),#0d0d0f}
+.about p{max-width:46ch;font-size:clamp(20px,2.6vw,28px);line-height:1.45}
+.about b{color:var(--hot)}
+
+/* CTA: diagonal stripes */
+.cta{background:repeating-linear-gradient(135deg,rgba(0,0,0,.18) 0 24px,transparent 24px 48px),linear-gradient(135deg,var(--red),#6b000b);text-align:center}
+.cta h2{margin-bottom:16px}
+.cta p{margin-bottom:30px;font-weight:600}
+.cta .btn{background:var(--ink)}
+.cta .btn:hover{background:var(--bone);color:var(--ink)}
+footer{padding:24px var(--gap);text-align:center;font-size:15px;opacity:.7}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}html{scroll-behavior:auto}}
+
+.scene{position:relative;width:100%;max-width:720px;justify-self:center;filter:drop-shadow(0 20px 50px rgba(225,11,31,.4))}
+.scene svg{display:block;width:100%;height:auto}
+.realvid{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px}
+.realvid.on{display:block}
+.ph{animation:scrub 6s linear infinite}@keyframes scrub{from{transform:translateX(0)}to{transform:translateX(298px)}}
+.tc{animation:typec 5s steps(34) infinite}@keyframes typec{0%{width:0}60%,90%{width:236px}100%{width:0}}
+.arm1{transform-origin:545px 228px;animation:tap .32s ease-in-out infinite alternate}
+.arm2{transform-origin:532px 226px;animation:tap .4s ease-in-out infinite alternate-reverse}
+@keyframes tap{to{transform:rotate(1.8deg)}}
+.bob{transform-origin:505px 205px;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:rotate(-2deg) translateY(2px)}}
+.kk{animation:kf 1.1s infinite;animation-delay:var(--d)}@keyframes kf{0%,16%,100%{fill:#4a4a52}8%{fill:#ff3b4e}}
+.steam{animation:st 2.4s ease-in-out infinite}@keyframes st{50%{opacity:.1;transform:translateY(-6px)}}
+
+.styles{background:radial-gradient(circle at 10% 0,rgba(225,11,31,.35),transparent 40%),#0b0b0e}
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .2s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.72))}
+.tile>*{position:relative;z-index:1}
+.tile .em{position:absolute;z-index:1;top:14px;left:16px;font-size:clamp(44px,8vw,72px);transition:transform .25s}
+.tile:hover{transform:translateY(-6px)}.tile:hover .em{transform:scale(1.2) rotate(-8deg)}
+.tile h3{font-size:clamp(20px,3.2vw,30px);line-height:1.05}
+.tile p{font-size:14px;line-height:1.35;opacity:.92}
+</style>
+</head>
+<body>
+<div class="splash" aria-hidden="true"><svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Aashish Editor 99 logo"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b4e"/><stop offset="1" stop-color="#a80012"/></linearGradient></defs><circle cx="100" cy="100" r="96" fill="#0a0a0a" stroke="url(#gs)" stroke-width="7"/><circle cx="100" cy="100" r="83" fill="none" stroke="#f2ede4" stroke-width="3" stroke-dasharray="7 9" opacity=".55"/><path d="M100 34 L148 134 L123 134 L100 84 L77 134 L52 134 Z" fill="url(#gs)"/><path d="M91 106 L91 127 L110 116.5 Z" fill="#f2ede4"/><rect x="28" y="146" width="144" height="30" rx="4" fill="url(#gs)"/><text x="100" y="168" text-anchor="middle" font-family="Anton,Impact,'Arial Black',sans-serif" font-size="16" letter-spacing="1.5" fill="#f2ede4">AASHISH EDITOR 99</text></svg></div>
+<nav><svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Aashish Editor 99 logo"><defs><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b4e"/><stop offset="1" stop-color="#a80012"/></linearGradient></defs><circle cx="100" cy="100" r="96" fill="#0a0a0a" stroke="url(#gn)" stroke-width="7"/><circle cx="100" cy="100" r="83" fill="none" stroke="#f2ede4" stroke-width="3" stroke-dasharray="7 9" opacity=".55"/><path d="M100 34 L148 134 L123 134 L100 84 L77 134 L52 134 Z" fill="url(#gn)"/><path d="M91 106 L91 127 L110 116.5 Z" fill="#f2ede4"/><rect x="28" y="146" width="144" height="30" rx="4" fill="url(#gn)"/><text x="100" y="168" text-anchor="middle" font-family="Anton,Impact,'Arial Black',sans-serif" font-size="16" letter-spacing="1.5" fill="#f2ede4">AASHISH EDITOR 99</text></svg><a class="btn" href="https://www.instagram.com/aashish__editor__99__official" target="_blank" rel="noopener">DM me</a></nav>
+
+<header class="hero">
+  <div>
+    <div class="rec"><span class="dot" aria-hidden="true"></span> Video &amp; Photo Editor</div>
+    <h1>Aashish<span>Editor 99</span></h1>
+    <p>I edit your videos, photos and ads so well that people stop scrolling to watch.</p>
+    <a class="btn big" href="https://www.instagram.com/aashish__editor__99__official" target="_blank" rel="noopener">DM me on Instagram</a>
+  </div>
+  <div class="scene" role="img" aria-label="Illustration of an editor sitting at a computer, typing while a video timeline plays">
+    <svg viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="rg" cx=".4" cy=".5" r=".6"><stop offset="0" stop-color="#ff3b4e" stop-opacity=".45"/><stop offset="1" stop-color="#ff3b4e" stop-opacity="0"/></radialGradient>
+<linearGradient id="scrg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a0a14"/><stop offset="1" stop-color="#0f0b14"/></linearGradient>
+<clipPath id="typeclip"><rect class="tc" x="100" y="178" width="0" height="22"/></clipPath>
+</defs>
+<ellipse cx="300" cy="300" rx="340" ry="210" fill="url(#rg)"/>
+<ellipse cx="520" cy="468" rx="110" ry="10" fill="#000" opacity=".5"/>
+<rect x="50" y="70" width="340" height="215" rx="12" fill="#1b1b1f" stroke="#3a3a40" stroke-width="4"/>
+<rect x="62" y="82" width="316" height="187" rx="6" fill="#101014"/>
+<rect x="62" y="82" width="316" height="18" fill="#1c1c22"/>
+<circle cx="74" cy="91" r="3" fill="#ff5f57"/><circle cx="85" cy="91" r="3" fill="#febc2e"/><circle cx="96" cy="91" r="3" fill="#28c840"/>
+<text x="108" y="94" font-size="9" fill="#9a9aa5" font-family="Arial,sans-serif">Aashish_Editor_99_final.mp4</text>
+<rect x="62" y="100" width="316" height="105" fill="url(#scrg)"/>
+<path d="M206 118 L206 156 L238 137 Z" fill="#f2ede4" opacity=".92"/>
+<g clip-path="url(#typeclip)"><text x="100" y="194" font-size="13" font-weight="700" fill="#fff" font-family="Arial,sans-serif">Cutting your story, frame by frame</text></g>
+<rect x="62" y="205" width="316" height="64" fill="#16161b"/>
+<g><rect x="68" y="211" width="304" height="10" rx="2" fill="#1f1f27"/><rect x="70" y="211" width="90" height="10" rx="2" fill="#e10b1f"/><rect x="164" y="211" width="70" height="10" rx="2" fill="#a30918"/><rect x="240" y="211" width="120" height="10" rx="2" fill="#e10b1f"/>
+<rect x="68" y="226" width="304" height="10" rx="2" fill="#1f1f27"/><rect x="90" y="226" width="120" height="10" rx="2" fill="#f2ede4"/><rect x="220" y="226" width="90" height="10" rx="2" fill="#f2ede4" opacity=".7"/>
+<rect x="68" y="241" width="304" height="10" rx="2" fill="#1f1f27"/><rect x="68" y="241" width="55" height="10" rx="2" fill="#ff8a3d"/><rect x="140" y="241" width="80" height="10" rx="2" fill="#ff8a3d"/><rect x="250" y="241" width="60" height="10" rx="2" fill="#ff8a3d"/>
+<rect x="68" y="256" width="304" height="10" rx="2" fill="#1f1f27"/><rect x="72" y="256" width="270" height="10" rx="2" fill="#6c6cff" opacity=".6"/></g>
+<rect class="ph" x="68" y="207" width="2" height="60" fill="#fff"/>
+<rect x="200" y="285" width="40" height="45" fill="#2a2a2e"/><rect x="165" y="322" width="110" height="8" rx="4" fill="#2a2a2e"/>
+<rect x="0" y="330" width="700" height="18" fill="#4a3329"/><rect x="0" y="348" width="700" height="6" fill="#241912"/><rect x="30" y="354" width="12" height="126" fill="#241912"/><rect x="650" y="354" width="12" height="126" fill="#241912"/>
+<rect x="296" y="314" width="150" height="16" rx="3" fill="#2a2a30"/><rect class="kk" style="--d:0.0s" x="306" y="317" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:0.6s" x="324" y="317" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:1.2s" x="342" y="317" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:0.4s" x="360" y="317" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:1.0s" x="378" y="317" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:0.2s" x="396" y="317" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:0.8s" x="414" y="317" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:0.0s" x="306" y="324" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:0.6s" x="324" y="324" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:1.2s" x="342" y="324" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:0.4s" x="360" y="324" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:1.0s" x="378" y="324" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:0.2s" x="396" y="324" width="14" height="4" rx="1" fill="#4a4a52"/><rect class="kk" style="--d:0.8s" x="414" y="324" width="14" height="4" rx="1" fill="#4a4a52"/>
+<rect x="130" y="302" width="22" height="28" rx="4" fill="#f2ede4"/><path d="M152 308 h6 a6 6 0 0 1 0 14 h-6" stroke="#f2ede4" stroke-width="3" fill="none"/>
+<path class="steam" d="M136 296 c-5 -8 5 -10 0 -18" stroke="#fff" opacity=".45" fill="none" stroke-width="2" stroke-linecap="round"/>
+<rect x="585" y="215" width="16" height="170" rx="8" fill="#1d1d22"/>
+<rect x="470" y="384" width="130" height="14" rx="7" fill="#1d1d22"/><rect x="528" y="398" width="8" height="44" fill="#2a2a2e"/>
+<path d="M490 446 H575" stroke="#2a2a2e" stroke-width="6" stroke-linecap="round"/><circle cx="492" cy="454" r="6" fill="#111"/><circle cx="532" cy="454" r="6" fill="#111"/><circle cx="573" cy="454" r="6" fill="#111"/>
+<path d="M525 371 H430" stroke="#1f2a44" stroke-width="30" stroke-linecap="round"/><path d="M430 371 L436 448" stroke="#1f2a44" stroke-width="26" stroke-linecap="round"/><ellipse cx="426" cy="462" rx="30" ry="11" fill="#f2ede4"/>
+<path d="M505 386 C490 322 492 240 520 205 C545 180 585 195 590 240 C594 300 588 350 578 386 Z" fill="#e10b1f"/>
+<path d="M514 218 v30 M523 218 v24" stroke="#f2ede4" stroke-width="2.5" stroke-linecap="round"/>
+<g class="arm1"><path d="M545 228 L492 294" stroke="#a30918" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M492 294 L398 322" stroke="#a30918" stroke-width="20" stroke-linecap="round" fill="none"/><ellipse cx="390" cy="323" rx="14" ry="8" fill="#b9794f"/></g>
+<g class="arm2"><path d="M532 226 L482 298" stroke="#c40b1c" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M482 298 L426 322" stroke="#c40b1c" stroke-width="22" stroke-linecap="round" fill="none"/><ellipse cx="416" cy="323" rx="14" ry="8" fill="#c68a62"/></g>
+<g class="bob"><rect x="498" y="182" width="20" height="30" fill="#b9794f"/><circle cx="505" cy="160" r="30" fill="#c68a62"/><path d="M477 158 l-9 11 l9 3 z" fill="#c68a62"/><path d="M474 158 C468 118 538 112 538 160 C532 138 500 134 474 158 Z" fill="#161616"/><path d="M478 152 C476 108 540 106 538 156" fill="none" stroke="#1a1a1a" stroke-width="7"/><circle cx="510" cy="162" r="13" fill="#111" stroke="#e10b1f" stroke-width="3"/><circle cx="487" cy="157" r="2.5" fill="#111"/><path d="M482 150 l10 -2" stroke="#161616" stroke-width="2.5" stroke-linecap="round"/></g>
+</svg>
+    <video class="realvid" src="hero.mp4" autoplay muted loop playsinline></video>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div>Video Editing ★ Photo Editing ★ Ad Making ★ Reels ★ Shorts ★ Thumbnails ★ Video Editing ★ Photo Editing ★ Ad Making ★ Reels ★ Shorts ★ Thumbnails ★ </div></div>
+
+<section class="services" id="services">
+  <h2>What I <i>do</i></h2>
+  <div class="cards"><article class="card"><span class="ic" aria-hidden="true">🎬</span><h3>Video Editing</h3><p>Full-length videos cut around a clear story, so viewers stay till the end. Great for YouTube, vlogs and business videos.</p><ul><li>Cutting, pacing and transitions</li><li>Colour grading</li><li>Clean sound and background music</li></ul></article><article class="card"><span class="ic" aria-hidden="true">📱</span><h3>Reels &amp; Shorts Editing</h3><p>Vertical videos built to grab attention in the first three seconds and keep people watching.</p><ul><li>Strong opening hooks</li><li>Captions and text effects</li><li>Cuts synced to the beat</li></ul></article><article class="card"><span class="ic" aria-hidden="true">📸</span><h3>Photo Editing</h3><p>Clean, natural and eye-catching photos for people, products and social media.</p><ul><li>Colour correction</li><li>Touch-ups and cleanup</li><li>Background change</li></ul></article><article class="card"><span class="ic" aria-hidden="true">🖼️</span><h3>Thumbnail Design</h3><p>Thumbnails with bold text and sharp contrast that make people want to click.</p><ul><li>Cut-outs and clean edges</li><li>Big readable titles</li><li>YouTube and Instagram sizes</li></ul></article><article class="card"><span class="ic" aria-hidden="true">🔥</span><h3>Ad Making</h3><p>Short, powerful ads for shops, brands and products, made to bring in customers.</p><ul><li>Product and offer ads</li><li>Clear call to action</li><li>Formats for Instagram and YouTube</li></ul></article><article class="card"><span class="ic" aria-hidden="true">🎉</span><h3>Events &amp; Wedding Edits</h3><p>Highlight videos and photo stories that turn your best moments into something to share.</p><ul><li>Highlight reels</li><li>Song sync and slow motion</li><li>Photo slideshows</li></ul></article></div>
+</section>
+
+<section class="styles" id="styles">
+  <h2>Styles I <i>edit</i></h2>
+  <div class="tiles"><article class="tile" style="background:linear-gradient(135deg,#0f2027,#2c5364)"><span class="em" aria-hidden="true">🎞️</span><h3>Cinematic Look</h3><p>Film-style colour and smooth cuts.</p></article><article class="tile" style="background:linear-gradient(135deg,#ff0844,#ff7a59)"><span class="em" aria-hidden="true">📱</span><h3>Viral Reels</h3><p>Fast hooks made for short videos.</p></article><article class="tile" style="background:linear-gradient(135deg,#f6a35d,#d4547a)"><span class="em" aria-hidden="true">💍</span><h3>Wedding Stories</h3><p>Your best moments, told beautifully.</p></article><article class="tile" style="background:linear-gradient(135deg,#7f00ff,#e100ff)"><span class="em" aria-hidden="true">🛍️</span><h3>Product Ads</h3><p>Clean ads that make people buy.</p></article><article class="tile" style="background:linear-gradient(135deg,#f12711,#f5af19)"><span class="em" aria-hidden="true">🖼️</span><h3>YouTube Thumbnails</h3><p>Bold titles that win the click.</p></article><article class="tile" style="background:linear-gradient(135deg,#11998e,#38b66a)"><span class="em" aria-hidden="true">✨</span><h3>Photo Retouch</h3><p>Sharp, clean and natural photos.</p></article><article class="tile" style="background:linear-gradient(135deg,#0f0c29,#6a11cb)"><span class="em" aria-hidden="true">🎮</span><h3>Gaming Montages</h3><p>High-energy edits with beat drops.</p></article><article class="tile" style="background:linear-gradient(135deg,#2193b0,#4aa8d8)"><span class="em" aria-hidden="true">✈️</span><h3>Travel Vlogs</h3><p>Journeys cut into stories to share.</p></article></div>
+</section>
+
+<section class="how" id="process">
+  <h2>How it <i>works</i></h2>
+  <div class="steps">
+    <div class="step"><h3>1. Send a DM</h3><p>Tell me on Instagram what you need and by when.</p></div>
+    <div class="step"><h3>2. Fix the price</h3><p>I look at the work and give you a fair, clear price.</p></div>
+    <div class="step"><h3>3. Delivery</h3><p>Your work arrives on time, and I make changes if you need them.</p></div>
+  </div>
+</section>
+
+<section class="about">
+  <h2>About <i>me</i></h2>
+  <p>I am a <b>new editor</b>, hungry to learn and ready to work hard. That means fair rates and full focus on every project.</p>
+</section>
+
+<section class="cta">
+  <h2>Let’s start working</h2>
+  <p>Send one DM. I’ll take care of the rest.</p>
+  <a class="btn big" href="https://www.instagram.com/aashish__editor__99__official" target="_blank" rel="noopener">Open Instagram</a>
+</section>
+
+<footer>© Aashish Editor 99</footer>
+<script>
+/* Optional: put a real clip named hero.mp4 next to index.html and it plays instead of the illustration */
+(function(){var v=document.querySelector('.realvid');if(!v)return;v.addEventListener('loadeddata',function(){v.classList.add('on');var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){})})})();
+</script>
+</body>
+</html>
